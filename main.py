@@ -6,6 +6,7 @@ from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 clock = pygame.time.Clock()
@@ -23,6 +24,9 @@ Asteroid.containers = (asteroids, updatable, drawable)
 # asteroidfield group
 AsteroidField.containers = (updatable)
 asteroidfield = AsteroidField()
+# shot group
+shots = pygame.sprite.Group()
+Shot.containers = (shots, updatable, drawable)
 
 while True:
     log_state()
