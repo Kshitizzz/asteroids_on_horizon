@@ -1,7 +1,8 @@
 import pygame
+import sys
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT, ASTEROID_KINDS, ASTEROID_MIN_RADIUS
 from constants import ASTEROID_MAX_RADIUS, ASTEROID_SPAWN_RATE_SECONDS
-from logger import log_state
+from logger import log_state, log_event 
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
@@ -32,6 +33,11 @@ while True:
             exit()
     # update player position
     updatable.update(dt)
+    for asteroid in asteroids:
+        if player.collides_with(asteroid):
+            log_event("player_hit")
+            print("GAME OVER!")
+            sys.exit()
     # draw frame
     screen.fill((0, 0, 0))
     for to_draw in drawable:
