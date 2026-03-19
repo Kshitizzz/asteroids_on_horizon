@@ -6,6 +6,10 @@ from player import Player
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 clock = pygame.time.Clock()
 dt = 0
+# creating empty groups 
+updatable = pygame.sprite.Group()
+drawable = pygame.sprite.Group()
+Player.containers = (updatable, drawable)
 # create new player at the center of the screen
 player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
 
@@ -16,22 +20,19 @@ while True:
         if event.type == pygame.QUIT:
             pygame.quit()
             exit()
-    # update user events
-    # some code here
-    
-    # update the game world now
+    # update player position
+    updatable.update(dt)
+    # draw frame
     screen.fill((0, 0, 0))
-    player.draw(screen)
+    for to_draw in drawable:
+        to_draw.draw(screen)
+    # show frame
     pygame.display.flip()
+    # compute frame length
     delta = clock.tick(60)
     dt = delta / 1000.0
-    # update player position
-    player.update(dt)
+    
 
-def main():
-    print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
-    print(f"Screen width: {SCREEN_WIDTH}")
-    print(f"Screen height: {SCREEN_HEIGHT}")
 
 if __name__ == "__main__":
     main()
