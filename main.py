@@ -1,18 +1,30 @@
 import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
+from player import Player
 
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+clock = pygame.time.Clock()
+dt = 0
+# create new player at the center of the screen
+player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
 
 while True:
     log_state()
+    # get user events
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
             exit()
-
+    # update user events
+    # some code here
+    
+    # update the game world now
     screen.fill((0, 0, 0))
+    player.draw(screen)
     pygame.display.flip()
+    delta = clock.tick(60)
+    dt = delta / 1000.0
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
