@@ -25,6 +25,8 @@ while True:
     pygame.display.flip()
     delta = clock.tick(60)
     dt = delta / 1000.0
+    # update player position
+    player.update(dt)
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
