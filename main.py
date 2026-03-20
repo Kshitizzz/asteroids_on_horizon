@@ -11,19 +11,23 @@ from shot import Shot
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 clock = pygame.time.Clock()
 dt = 0
+
 # creating player groups 
 updatable = pygame.sprite.Group()
 drawable = pygame.sprite.Group()
 Player.containers = (updatable, drawable)
-# asteroids group
-asteroids = pygame.sprite.Group()
 # create new player at the center of the screen
 player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
-# create new steroid
+
+# asteroids group
+asteroids = pygame.sprite.Group()
+# assign asteroids groups
 Asteroid.containers = (asteroids, updatable, drawable)
+
 # asteroidfield group
 AsteroidField.containers = (updatable)
 asteroidfield = AsteroidField()
+
 # shot group
 shots = pygame.sprite.Group()
 Shot.containers = (shots, updatable, drawable)
@@ -42,6 +46,11 @@ while True:
             log_event("player_hit")
             print("GAME OVER!")
             sys.exit()
+        for shot in shots:
+            if shot.collides_with(asteroid):
+                log_event("asteroid_shot")
+                asteroid.split()
+                shot.kill()
     # draw frame
     screen.fill((0, 0, 0))
     for to_draw in drawable:
